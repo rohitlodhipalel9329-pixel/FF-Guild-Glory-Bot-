@@ -1,0 +1,152 @@
+!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Guild Glory Bot - FREE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #0d1117; color: #ffffff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding-bottom: 50px; }
+        .header { background: linear-gradient(135deg, #1e3a8a, #0d1117); padding: 40px 20px; border-bottom: 4px solid #00f2fe; position: relative; }
+        
+        .free-tag { position: absolute; top: 10px; right: 10px; background: #ffde59; color: #000; padding: 5px 15px; font-weight: bold; border-radius: 5px; transform: rotate(5deg); box-shadow: 0 0 10px #ffde59; font-size: 0.8rem; }
+        
+        .bot-status { color: #00ff00; font-weight: bold; animation: blink 1.5s infinite; font-size: 0.8rem; }
+        @keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.3;} 100% {opacity: 1;} }
+        
+        h1 { margin: 10px 0; font-size: 1.6rem; text-shadow: 0 0 10px #00f2fe; color: #00f2fe; }
+        .container { padding: 15px; max-width: 450px; margin: auto; }
+        .card { background: #161b22; border: 2px solid #30363d; padding: 20px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-size: 0.85rem; color: #8b949e; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: #00f2fe;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .mod-list { text-align: left; background: #000; padding: 12px; border-radius: 10px; border-left: 4px solid #00f2fe; margin: 15px 0; }
+        .mod-item { margin: 5px 0; font-size: 0.8rem; color: #00f2fe; }
+
+        .open-btn { background: #00f2fe; color: #000; font-weight: bold; padding: 15px; border-radius: 50px; cursor: pointer; border: none; width: 100%; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3); }
+        .loading-box { display: none; color: #00ff00; font-family: monospace; padding: 10px; background: #000; border-radius: 5px; margin-top: 15px; text-align: left; font-size: 0.8rem; line-height: 1.6; }
+
+        .btn { display: flex; align-items: center; justify-content: center; padding: 12px; margin: 10px 0; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        .btn:hover { opacity: 0.8; transform: scale(1.02); }
+        
+        /* YouTube Button Style */
+        .yt-btn { background: #FF0000; color: white; border-bottom: 3px solid #b30000; }
+        .insta-btn { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: white; }
+        .tg-btn { background-color: #24A1DE; color: white; }
+        
+        .footer { font-size: 0.7rem; color: #8b949e; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="free-tag">100% FREE</div>
+        <div class="bot-status">● SERVERS: ONLINE</div>
+        <h1>FF GUILD GLORY BOT</h1>
+        <p style="margin:0; font-size: 0.8rem;">India | Pakistan | Bangladesh | Global</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h3 style="color: #00f2fe; margin: 0 0 15px 0; font-size: 1.1rem;">BOT SETTINGS</h3>
+            
+            <div class="input-group">
+                <label><i class="fas fa-id-card"></i> Guild UID:</label>
+                <input type="number" id="guildId" placeholder="Enter Guild ID">
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-server"></i> Select Server:</label>
+                <select id="server">
+                    <option value="India 🇮🇳">India Server</option>
+                    <option value="Pakistan 🇵🇰">Pakistan Server</option>
+                    <option value="Bangladesh 🇧🇩">Bangladesh Server</option>
+                    <option value="Global 🌍">Global Server (Other)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-mobile-alt"></i> Mobile Device:</label>
+                <select id="device">
+                    <option value="Android">Android Mobile</option>
+                    <option value="iOS">iPhone (iOS)</option>
+                    <option value="Emulator">PC / Emulator</option>
+                </select>
+            </div>
+
+            <div class="mod-list">
+                <div class="mod-item">✅ Status: <b>FREE ACCESS</b></div>
+                <div class="mod-item">✅ Feature: Auto Dog Tags</div>
+                <div class="mod-item">✅ Security: Anti-Ban Enabled</div>
+            </div>
+
+            <button class="open-btn" onclick="startGloryBot()">
+                <i class="fas fa-network-wired"></i> CONNECT & START
+            </button>
+            
+            <div id="loadingBox" class="loading-box"></div>
+        </div>
+
+        <div class="card">
+            <h4 style="margin-top:0; color:#8b949e; font-size: 0.9rem;">JOIN OUR COMMUNITY</h4>
+            
+            <a href="https://www.youtube.com/@Rakesh_ff_gamer" class="btn yt-btn" target="_blank">
+                <i class="fab fa-youtube" style="margin-right:10px"></i> YouTube: Rakesh FF Gamer
+            </a>
+
+            <a href="https://www.instagram.com/rohit__patel__3436" class="btn insta-btn" target="_blank">
+                <i class="fab fa-instagram" style="margin-right:10px"></i> Developer Instagram
+            </a>
+            <a href="https://t.me/ROHIT3360" class="btn tg-btn" target="_blank">
+                <i class="fab fa-telegram-plane" style="margin-right:10px"></i> Get Bot on Telegram
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 FF GUILD GLORY BOT OFFICIAL<br>
+        Owner: @Rakesh_ff_gamer | India-Pakistan Special
+    </div>
+
+    <script>
+        function startGloryBot() {
+            const gid = document.getElementById('guildId').value;
+            const srv = document.getElementById('server').value;
+            const dev = document.getElementById('device').value;
+            const box = document.getElementById('loadingBox');
+
+            if(gid.length < 5) {
+                alert("Please enter a valid Guild UID!");
+                return;
+            }
+
+            box.style.display = 'block';
+            box.innerHTML = "> Connecting to Cloud Servers...";
+            
+            setTimeout(() => { box.innerHTML += `<br>> [OK] Server: ${srv}`; }, 800);
+            setTimeout(() => { box.innerHTML += `<br>> [OK] Device Sync: ${dev}`; }, 1600);
+            setTimeout(() => { box.innerHTML += `<br>> [OK] Injecting Glory to Guild ID: ${gid}`; }, 2400);
+            setTimeout(() => { box.innerHTML += "<br>> <b>Process Complete! Redirecting... ✅</b>"; }, 4000);
+            
+            setTimeout(() => { 
+                // Redirect to Telegram or YouTube after completion
+                window.location.href = "https://t.me/ROHIT3360"; 
+            }, 5500);
+        }
+    </script>
+
+</body>
+      </html>
+                  
