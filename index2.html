@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guild Glory System - Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --bg-dark: #050a1a; --card-bg: #0c1429; --neon-blue: #00d2ff; --neon-purple: #9d50bb; --btn-blue: linear-gradient(90deg, #00c6ff, #0072ff); }
+
+        body { background-color: var(--bg-dark); color: #ffffff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        
+        .dashboard { width: 100%; max-width: 400px; padding: 20px; box-sizing: border-box; }
+
+        .title-box { margin-bottom: 30px; }
+        .title-box i { font-size: 2.5rem; color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue); margin-bottom: 10px; }
+        .title-box h1 { font-size: 1.8rem; margin: 0; letter-spacing: 2px; text-transform: uppercase; background: linear-gradient(to right, #00d2ff, #9d50bb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #5dade2; font-size: 0.8rem; letter-spacing: 1px; margin-top: 5px; opacity: 0.8; }
+
+        .status-bar { background: #0c1429; border: 1px solid #1c2b4d; padding: 12px 20px; border-radius: 12px; display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 25px; }
+        .online { color: #2ecc71; font-weight: bold; }
+
+        .form-group { text-align: left; margin-bottom: 20px; }
+        .form-group label { display: block; color: #85929e; font-size: 0.8rem; margin-bottom: 8px; margin-left: 5px; }
+        input, select { width: 100%; background: #0c1429; border: 1px solid #1c2b4d; padding: 15px; border-radius: 10px; color: #fff; font-size: 0.9rem; outline: none; box-sizing: border-box; }
+
+        .connect-btn { width: 100%; background: var(--btn-blue); border: none; padding: 18px; border-radius: 12px; color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 5px 20px rgba(0, 114, 255, 0.4); margin-bottom: 25px; }
+        .dot { width: 12px; height: 12px; background: #ff4b2b; border-radius: 50%; box-shadow: 0 0 10px #ff4b2b; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .info-card { background: rgba(12, 20, 41, 0.5); border: 1px solid #1c2b4d; border-radius: 15px; padding: 20px; text-align: left; }
+        .info-card h3 { font-size: 0.9rem; margin-top: 0; color: #f1c40f; }
+        .info-card ul { list-style: none; padding: 0; margin: 0; }
+        .info-card li { font-size: 0.8rem; color: #abb2b9; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .info-card li::before { content: "•"; color: var(--neon-blue); font-weight: bold; }
+
+        .hidden { display: none; }
+        .v-btn { width: 100%; padding: 14px; margin-bottom: 12px; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .insta { background: #e1306c; }
+        .tele { background: #0088cc; }
+        .yt { background: #ff0000; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <div class="title-box">
+            <i class="fas fa-bolt"></i>
+            <h1>GUILD GLORY SYSTEM</h1>
+            <div class="subtitle">Preparing Guild Sync...</div>
+        </div>
+
+        <div class="status-bar">
+            <span>Server: <span class="online">ONLINE</span></span>
+            <span style="color: #abb2b9;">Players: 1200</span>
+        </div>
+
+        <div id="mainPanel">
+            <div class="form-group">
+                <label>Guild UID</label>
+                <input type="number" id="uid" placeholder="Enter UID (Numbers Only)">
+            </div>
+
+            <div class="form-group">
+                <label>Select Country / Server</label>
+                <select id="region">
+                    <option value="🇮🇳 India">🇮🇳 India Server</option>
+                    <option value="🇵🇰 Pakistan">🇵🇰 Pakistan Server</option>
+                    <option value="🇧🇩 Bangladesh">🇧🇩 Bangladesh Server</option>
+                    <option value="🌍 Global">🌍 Global Server</option>
+                </select>
+            </div>
+
+            <button class="connect-btn" onclick="openVerification()">
+                <div class="dot"></div> CONNECT GUILD
+            </button>
+        </div>
+
+        <div id="verifyPanel" class="hidden">
+            <h3 style="color: var(--neon-blue); font-size: 1rem;">Verification Required</h3>
+            <p style="font-size: 0.75rem; color: #85929e; margin-bottom: 15px;">Complete all steps to start sync:</p>
+            
+            <button id="iBtn" class="v-btn insta" onclick="unlock('Insta', 'https://www.instagram.com/rohit__patel__3436')">
+                <i class="fab fa-instagram"></i> Follow Instagram
+            </button>
+
+            <button id="tBtn" class="v-btn tele hidden" onclick="unlock('Tele', 'https://t.me/ROHIT3360')">
+                <i class="fab fa-telegram"></i> Join Telegram
+            </button>
+
+            <button id="yBtn" class="v-btn yt hidden" onclick="unlock('Yt', 'https://youtube.com/@Rakesh_ff_gamer')">
+                <i class="fab fa-youtube"></i> Visit YouTube Channel
+            </button>
+        </div>
+
+        <div class="info-card">
+            <h3>🏆 Guild Gallery Board</h3>
+            <ul>
+                <li>Secure AI Protection Active</li>
+                <li>Real-Time Player Sync Enabled</li>
+                <li>Bot Monitoring Running</li>
+                <li>Anti-Ban Shield Online</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function openVerification() {
+            const uid = document.getElementById('uid').value;
+            if(uid.length < 5) { alert("Invalid UID!"); return; }
+            document.getElementById('mainPanel').classList.add('hidden');
+            document.getElementById('verifyPanel').classList.remove('hidden');
+        }
+
+        function unlock(type, url) {
+            window.open(url, '_blank');
+            setTimeout(() => {
+                if(type === 'Insta') {
+                    document.getElementById('iBtn').style.opacity = "0.5";
+                    document.getElementById('iBtn').innerText = "Verified ✅";
+                    document.getElementById('tBtn').classList.remove('hidden');
+                } else if(type === 'Tele') {
+                    document.getElementById('tBtn').style.opacity = "0.5";
+                    document.getElementById('tBtn').innerText = "Verified ✅";
+                    document.getElementById('yBtn').classList.remove('hidden');
+                } else if(type === 'Yt') {
+                    document.getElementById('yBtn').innerText = "Syncing Started...";
+                    setTimeout(() => {
+                        window.location.href = "https://t.me/ROHIT3360";
+                    }, 2000);
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
